@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriFitness — Bien-être en cours de chargement... 50%</title>
+  <style>
+    :root {
+      --green: #66CC33;
+      --green-dark: #4caf20;
+      --red: #FF3333;
+      --red-dark: #CC0000;
+      --white: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --bg: #f7faf7;
+      --card: #ffffff;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 22px;
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .top-promo {
+      background: linear-gradient(90deg, var(--red), var(--red-dark));
+      color: white;
+      text-align: center;
+      padding: 12px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 16px 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--red-dark);
+    }
+
+    .logo-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #8ae05c, var(--green-dark));
+      color: white;
+      font-size: 1.8rem;
+      box-shadow: var(--shadow);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--red); }
+
+    .cart-btn, .cta, .secondary-btn {
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cart-btn:hover, .cta:hover, .secondary-btn:hover { transform: translateY(-2px); }
+
+    .cart-btn {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: white;
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 48px 0 32px;
+    }
+
+    .hero-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 28px;
+      align-items: center;
+      background: linear-gradient(135deg, rgba(102,204,51,0.15), rgba(255,51,51,0.08));
+      border-radius: 32px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(102,204,51,0.18);
+      color: var(--green-dark);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 4rem);
+      line-height: 1.05;
+      margin: 0 0 16px;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 600px;
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .cta {
+      background: linear-gradient(135deg, var(--red), var(--red-dark));
+      color: white;
+      padding: 14px 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .secondary-btn {
+      background: white;
+      color: var(--text);
+      padding: 14px 22px;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .hero-points {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .hero-visual {
+      min-height: 420px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.85), transparent 30%),
+        linear-gradient(160deg, #d9f6c9 0%, #a8ec85 55%, #75d845 100%);
+      position: relative;
+      padding: 28px;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+    }
+
+    .product-stack {
+      display: flex;
+      gap: 16px;
+      align-items: end;
+      transform: rotate(-4deg);
+    }
+
+    .jar, .shaker, .gummies {
+      border-radius: 22px;
+      box-shadow: 0 18px 32px rgba(0,0,0,0.16);
+      position: relative;
+    }
+
+    .jar {
+      width: 170px;
+      height: 220px;
+      background: linear-gradient(180deg, #fff, #f3f3f3);
+      border: 6px solid #ececec;
+    }
+
+    .jar::before {
+      content: "WHEY";
+      position: absolute;
+      left: 50%; top: 50%; transform: translate(-50%, -50%);
+      color: var(--red-dark);
+      font-size: 1.8rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .shaker {
+      width: 110px;
+      height: 210px;
+      background: linear-gradient(180deg, #ff6565, #c30000);
+    }
+
+    .shaker::before {
+      content: "NF";
+      position: absolute;
+      left: 50%; top: 50%; transform: translate(-50%, -50%);
+      color: white;
+      font-weight: 900;
+      font-size: 2rem;
+    }
+
+    .gummies {
+      width: 120px;
+      height: 150px;
+      background: linear-gradient(180deg, #9be96f, #59bc29);
+    }
+
+    .gummies::before {
+      content: "GUMMIES";
+      position: absolute;
+      left: 50%; top: 50%; transform: translate(-50%, -50%);
+      color: white;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    section { padding: 32px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.6rem);
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 700px;
+    }
+
+    .tools-bar {
+      display: grid;
+      grid-template-columns: 1.2fr repeat(3, minmax(150px, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .search, select {
+      width: 100%;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: white;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .badge {
+      align-self: start;
+      background: rgba(255,51,51,0.12);
+      color: var(--red-dark);
+      padding: 7px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .card-visual {
+      height: 160px;
+      border-radius: 18px;
+      background: linear-gradient(140deg, #eff9ea, #d8f2ca);
+      margin-bottom: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 3rem;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--red-dark);
+    }
+
+    .mini-btn {
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      color: white;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .promo-block {
+      background: linear-gradient(135deg, var(--green), var(--red));
+      color: white;
+      border-radius: 30px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .promo-block h2 { margin: 0 0 8px; }
+    .promo-block p { margin: 0 0 16px; max-width: 760px; }
+    .promo-code {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .promo-cta {
+      background: white;
+      color: var(--red-dark);
+      padding: 14px 20px;
+      border-radius: 999px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .about-card, .why-card, .review-card, .social-card, .footer-col {
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-logo {
+      width: 84px;
+      height: 84px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--green), var(--red));
+      color: white;
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .why-list, .social-list, .footer-list {
+      display: grid;
+      gap: 12px;
+      color: var(--muted);
+    }
+
+    .review-grid, .feature-grid, .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .stars { color: #ffb400; font-size: 1.1rem; letter-spacing: 2px; }
+    .muted { color: var(--muted); }
+
+    .newsletter {
+      background: linear-gradient(135deg, #ebffe2, #fff0f0);
+      border-radius: 28px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .newsletter input {
+      min-width: 280px;
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 1rem;
+    }
+
+    footer {
+      padding: 16px 0 42px;
+    }
+
+    .footer-grid {
+      margin-top: 20px;
+    }
+
+    .copyright {
+      text-align: center;
+      color: var(--muted);
+      margin-top: 24px;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1024px) {
+      .grid, .review-grid, .feature-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero-wrap, .two-col, .promo-block { grid-template-columns: 1fr; }
+      .tools-bar { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .nav { flex-direction: column; align-items: flex-start; }
+      .nav-links { gap: 12px; }
+      .grid, .review-grid, .feature-grid, .footer-grid, .tools-bar { grid-template-columns: 1fr; }
+      .hero-wrap { padding: 22px; }
+      .hero-visual { min-height: 320px; }
+      .newsletter input { min-width: 100%; }
+      .container { width: min(var(--max), calc(100% - 20px)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-promo">🎉 Vente Flash ! -15% sur nos nouveautés dès 60€ d’achat avec le code <strong>NOUVEAUTES2026</strong> (du 10/03 au 10/04/2026)</div>
+
+  <header>
+    <div class="container nav">
+      <a href="#accueil" class="logo">
+        <span class="logo-mark">🍏</span>
+        <span>NutriFitness</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#accueil">Accueil</a>
+        <a href="#produits">Nos produits</a>
+        <a href="#promos">Promos</a>
+        <a href="#apropos">À propos</a>
+        <a href="#contact">Contact</a>
+        <a href="#avis">Avis clients</a>
+      </nav>
+      <button class="cart-btn">🛒 Panier</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="container hero-wrap">
+        <div>
+          <span class="eyebrow">🥇 Qualité accessible • Dynamisme • Transparence</span>
+          <h1>Bien-être en cours de chargement... 50%</h1>
+          <p>Des compléments de qualité pour tous les budgets 💪 Whey, créatine, gummies, collagène, accessoires et nutrition pensée pour accompagner ton énergie au quotidien.</p>
+          <div class="cta-row">
+            <a class="cta" href="#produits">Découvrir nos produits</a>
+            <a class="secondary-btn" href="#promos">Voir les promos</a>
+          </div>
+          <div class="hero-points">
+            <span>✅ Jusqu’à 50% moins cher que la concurrence</span>
+            <span>✅ Ingrédients naturels sélectionnés</span>
+            <span>✅ Paiement sécurisé</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Visuel produits NutriFitness">
+          <div class="product-stack">
+            <div class="jar"></div>
+            <div class="shaker"></div>
+            <div class="gummies"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="produits">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Nos gammes de produits</h2>
+            <p>Un catalogue clair, filtrable et pensé pour les objectifs de musculation, énergie, beauté et bien-être global.</p>
+          </div>
+        </div>
+
+        <div class="tools-bar">
+          <input class="search" type="text" placeholder="🔎 Rechercher un produit par mot-clé" />
+          <select>
+            <option>Type de produit</option>
+            <option>Compléments alimentaires</option>
+            <option>Produits énergétiques</option>
+            <option>Boost physiques</option>
+            <option>Nutrition</option>
+            <option>Accessoires</option>
+          </select>
+          <select>
+            <option>Objectif</option>
+            <option>Énergie</option>
+            <option>Musculation</option>
+            <option>Beauté</option>
+            <option>Perte de poids</option>
+          </select>
+          <select>
+            <option>Trier</option>
+            <option>Prix croissant</option>
+            <option>Prix décroissant</option>
+            <option>Best Sellers</option>
+            <option>Nouveautés</option>
+          </select>
+        </div>
+
+        <div class="section-head">
+          <div>
+            <h2>🔥 Best Sellers</h2>
+            <p>Les produits les plus demandés par la communauté NutriFitness.</p>
+          </div>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <span class="badge">Best Seller</span>
+            <div class="card-visual">🥤</div>
+            <h3>Whey Protéine Fraise</h3>
+            <p>Apport optimal en protéines pour soutenir la prise de muscle et la récupération après l’effort.</p>
+            <div class="price-row">
+              <span class="price">25€</span>
+              <button class="mini-btn">Ajouter</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge">Performance</span>
+            <div class="card-visual">⚡</div>
+            <h3>Créatine Powa Dasé</h3>
+            <p>Améliore les performances sportives, l’intensité de l’entraînement et la récupération.</p>
+            <div class="price-row">
+              <span class="price">15€</span>
+              <button class="mini-btn">Ajouter</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge">Énergie</span>
+            <div class="card-visual">🔥</div>
+            <h3>Pré-Workout Lite / Normal / Hot / Extreme</h3>
+            <p>Boost immédiat avant l’entraînement, avec plusieurs niveaux d’intensité selon ton profil.</p>
+            <div class="price-row">
+              <span class="price">18€</span>
+              <button class="mini-btn">Ajouter</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge">Snack fit</span>
+            <div class="card-visual">🍬</div>
+            <h3>Protein Gummies</h3>
+            <p>Petites douceurs protéinées, pratiques à emporter et parfaites entre deux entraînements.</p>
+            <div class="price-row">
+              <span class="price">6,90€</span>
+              <button class="mini-btn">Ajouter</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge">Beauté & confort</span>
+            <div class="card-visual">✨</div>
+            <h3>Collagène Naturel</h3>
+            <p>Soutient la santé articulaire et contribue à la beauté de la peau au quotidien.</p>
+            <div class="price-row">
+              <span class="price">22€</span>
+              <button class="mini-btn">Ajouter</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge">Objectif sèche</span>
+            <div class="card-visual">🏃</div>
+            <h3>Brûleur de graisse</h3>
+            <p>Favorise la perte de poids et accompagne un programme tonification + nutrition maîtrisée.</p>
+            <div class="price-row">
+              <span class="price">20€</span>
+              <button class="mini-btn">Ajouter</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge">Nutrition</span>
+            <div class="card-visual">🍫</div>
+            <h3>Barres protéinées</h3>
+            <p>Le snack simple et pratique à emporter partout pour compléter ton apport journalier.</p>
+            <div class="price-row">
+              <span class="price">2€ / unité</span>
+              <button class="mini-btn">Ajouter</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge">Accessoire</span>
+            <div class="card-visual">🧴</div>
+            <h3>Shaker NutriFitness</h3>
+            <p>Solide, pratique et au design coloré, parfait pour tes boissons avant ou après séance.</p>
+            <div class="price-row">
+              <span class="price">5€</span>
+              <button class="mini-btn">Ajouter</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="promos">
+      <div class="container">
+        <div class="promo-block">
+          <div>
+            <h2>VENTE FLASH !!</h2>
+            <p>Jusqu’à <strong>-15%</strong> sur nos nouveautés. Utilise le code <span class="promo-code">NOUVEAUTES2026</span> dès 60€ d’achat. Période : du 10 mars au 10 avril 2026.</p>
+          </div>
+          <a href="#produits" class="promo-cta">J’en profite maintenant !</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos">
+      <div class="container two-col">
+        <article class="about-card">
+          <div class="about-logo">🍏</div>
+          <h2>À propos de NutriFitness</h2>
+          <p>Chez NutriFitness, nous croyons que le bien-être ne doit pas être un luxe. Nos compléments alimentaires sont accessibles, sans compromis sur la qualité.</p>
+          <p>Nos scientifiques sélectionnent des ingrédients naturels issus directement de leur source : vitamines, protéines, collagène pur et actifs rigoureusement choisis.</p>
+          <p><strong>Tonus, transparence et accessibilité</strong> sont les piliers de la marque.</p>
+        </article>
+
+        <article class="why-card">
+          <h2>Pourquoi nous choisir ?</h2>
+          <div class="why-list">
+            <div>💰 <strong>Prix accessibles :</strong> de 15 à 25€, jusqu’à 50% moins cher que la concurrence.</div>
+            <div>🧬 <strong>Qualité vérifiée :</strong> ingrédients naturels, production contrôlée.</div>
+            <div>🌍 <strong>Valeurs éthiques :</strong> bien-être, transparence, accessibilité.</div>
+            <div>📱 <strong>Présence digitale :</strong> réseaux sociaux actifs, communauté engagée.</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Fonctions e-commerce à intégrer</h2>
+            <p>Une structure déjà prévue pour accueillir les blocs clés d’une boutique moderne.</p>
+          </div>
+        </div>
+        <div class="feature-grid">
+          <div class="review-card"><strong>🔎 Recherche interne</strong><p class="muted">Moteur de recherche par mot-clé pour trouver rapidement un produit.</p></div>
+          <div class="review-card"><strong>👤 Espace client</strong><p class="muted">Connexion, historique de commandes, fidélité et préférences.</p></div>
+          <div class="review-card"><strong>💳 Paiement sécurisé</strong><p class="muted">Carte bancaire, PayPal et autres moyens de paiement.</p></div>
+          <div class="review-card"><strong>🎁 Fidélité / points</strong><p class="muted">Accumulation de points et récompenses pour les clients réguliers.</p></div>
+          <div class="review-card"><strong>🧭 Filtres intelligents</strong><p class="muted">Par type de produit, objectif, budget ou nouveautés.</p></div>
+          <div class="review-card"><strong>⭐ Avis clients</strong><p class="muted">Preuves sociales visibles directement sur les fiches et en page d’accueil.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Avis clients</h2>
+            <p>Un espace rassurant qui met en avant la satisfaction et la confiance de la communauté.</p>
+          </div>
+        </div>
+        <div class="review-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Super rapport qualité-prix, la whey est top et le site est hyper clair.”</p>
+            <strong>— Sarah M.</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Livraison rapide, créatine efficace, et j’adore le design de la marque.”</p>
+            <strong>— Mehdi R.</strong>
+          </article>
+          <article class="review-card">
+            <div class="stars">★★★★☆</div>
+            <p>“Les gummies sont pratiques et bons. Hâte de tester les autres nouveautés.”</p>
+            <strong>— Inès T.</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container newsletter">
+        <div>
+          <h2>📱 Reste connecté</h2>
+          <p class="muted">Instagram : @NutriFitness • TikTok : @NutriFitness_off • Facebook : NutriFitness France</p>
+          <p><strong>Recevez -10% sur votre première commande</strong></p>
+        </div>
+        <form class="newsletter-form">
+          <input type="email" placeholder="Votre adresse e-mail" />
+          <button type="button" class="cta">S’inscrire</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-grid">
+      <div class="footer-col">
+        <h3>NutriFitness</h3>
+        <div class="footer-list">
+          <span>🍏 Bien-être en cours de chargement... 50%</span>
+          <span>12 Rue du Fitness, 75000 Paris</span>
+          <span>contact@nutrifitness.com</span>
+          <span>06 01 02 03 04</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Informations</h3>
+        <div class="footer-list">
+          <a href="#">Mentions légales</a>
+          <a href="#">Conditions générales</a>
+          <a href="#">Politique de confidentialité</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Services</h3>
+        <div class="footer-list">
+          <span>Paiement sécurisé</span>
+          <span>Compte fidélité</span>
+          <span>Panier & espace client</span>
+        </div>
+      </div>
+    </div>
+    <div class="container copyright">© 2026 NutriFitness – Bien-être en cours de chargement... 50%</div>
+  </footer>
+</body>
+</html>
